@@ -334,20 +334,23 @@ dialog::backdrop{background:var(--bg)}
 <dialog id="full" aria-label="약도 크게 보기"><div class="big" tabindex="0"></div><div class="bar"><button class="btn z" id="zout" type="button" aria-label="축소">−</button><button class="btn z" id="zin" type="button" aria-label="확대">+</button><button class="btn main" id="zclose" type="button">닫기</button></div></dialog>
 <style>
 footer{border-top:1px solid #d5d2c8;padding:22px 0 36px;font-size:14px;color:var(--muted)}
-.links{display:flex;gap:8px;margin-bottom:16px}
-.links .btn{gap:8px;min-height:48px;padding:8px 18px}
+body{padding-bottom:62px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--bg);border-top:1px solid #dddacf;padding:8px 0}
+.links{display:flex;gap:8px}
+.links .btn{flex:1;gap:8px;min-height:44px;padding:6px 18px}
 .links svg{width:22px;height:22px;flex:none}
-@media(max-width:480px){.links .btn{flex:1;padding:8px}}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--text);color:#fff;padding:12px 18px;border-radius:8px;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+#toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--text);color:#fff;padding:12px 18px;border-radius:8px;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
 #toast.on{opacity:1}#toast.link{pointer-events:auto}#toast a{color:#ffd35c;margin-left:8px;white-space:nowrap}
 </style>
 <footer><div class="wrap">
+  <p>d'strict 디스트릭트, 서울시 강남구 테헤란로87길 29 M타워 8·9·10층</p>
+</div></footer>
+<nav class="dock" aria-label="디스트릭트 채널"><div class="wrap">
   <div class="links">
     <a class="btn" target="_blank" rel="noopener" href="https://www.dstrict.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.700 4 5.700 4 9s-1 6.300-4 9c-3-2.700-4-5.700-4-9s1-6.300 4-9z"/></svg>회사 홈페이지</a>
     <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/@dstrictholdings"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e02f2f"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>유튜브 채널</a>
   </div>
-  <p>d'strict 디스트릭트, 서울시 강남구 테헤란로87길 29 M타워 8·9·10층</p>
-</div></footer>
+</div></nav>
 <style>
 @media(max-width:860px){
 body{font-size:14px;line-height:1.55}

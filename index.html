@@ -36,7 +36,7 @@ p,li{font-weight:400}
 a{color:var(--purple)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--text);background:var(--card);color:var(--text);font:600 15px/1.3 var(--font);text-decoration:none;cursor:pointer}
 .btn.main{background:var(--purple);border-color:var(--purple);color:#fff}
-.btn:hover{opacity:.85}
+.btn:hover{opacity:.85}.btn:disabled{opacity:.35;cursor:default}
 :focus-visible{outline:3px solid var(--purple);outline-offset:2px}
 @media(max-width:768px){.wrap{padding:0 18px}h2{font-size:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -74,9 +74,13 @@ h1{font-size:44px;font-weight:700;letter-spacing:-1px;line-height:1.15;margin:28
 @keyframes flow{to{stroke-dashoffset:-10}}
 .cap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-top:6px;font-size:15px;font-weight:600;line-height:1.35}
 #zoom{display:none}
-dialog{border:0;border-radius:20px;padding:14px;margin:auto;width:min(94vw,calc((100dvh - 110px)*.714));background:var(--bg)}
-dialog::backdrop{background:rgba(26,26,24,.65)}
-dialog .btn{width:100%;margin-top:10px}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:var(--bg)}
+.big{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex}
+.big .map{flex:none;margin:auto;border-radius:0;max-width:none}
+.bar{flex:none;display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:var(--card)}
+.bar .btn{min-height:44px}.bar .z{width:56px;font-size:22px;padding:0}.bar .main{flex:1}
 .panel{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;margin-top:4px}
 .panel+.panel{margin-top:16px}
 .js .panel{display:none;margin-top:4px}.js .panel.on{display:block}
@@ -122,10 +126,7 @@ h1{font-size:34px;margin:20px 0 12px}.addr{font-size:17px}.hero{padding-bottom:1
 .tabs{padding:8px 0}
 .tabs a{min-height:46px;border-radius:12px;font-size:15px}
 .mapbox{width:auto}
-.map{border-radius:14px}
-.map:not(.whole) .v87{display:none}
-.map .st9{transform:translateY(92px)}.map .st2{transform:translateY(-120px)}
-.big .st9,.big .st2{transform:none}
+.map{border-radius:14px;cursor:zoom-in}
 #zoom{display:block;flex:none;min-height:44px;padding:6px 2px;border:0;background:none;color:var(--purple);font:600 14px var(--font);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .cap{font-size:14px;margin-top:0}
 .panel{padding:22px 18px;margin-top:14px!important}
@@ -268,7 +269,7 @@ h1{font-size:34px;margin:20px 0 12px}.addr{font-size:17px}.hero{padding-bottom:1
 <text x="60" y="525" class="road" style="font-size:11.5px">테헤란로</text>
 <text class="road v87" transform="translate(186 444) rotate(-90)" style="font-size:11.5px">테헤란로87길</text>
 </svg>
-    <figcaption class="cap"><span id="cap">M타워 앞, 도심공항터미널 맞은편에서 하차</span><button id="zoom" type="button">전체 약도</button></figcaption>
+    <figcaption class="cap"><span id="cap">M타워 앞, 도심공항터미널 맞은편에서 하차</span><button id="zoom" type="button">크게 보기</button></figcaption>
   </figure>
   <div class="panels">
     <section class="panel" id="p-taxi" role="tabpanel" aria-labelledby="t-taxi">
@@ -329,7 +330,7 @@ h1{font-size:34px;margin:20px 0 12px}.addr{font-size:17px}.hero{padding-bottom:1
     </section>
   </div>
 </main>
-<dialog id="full" aria-label="전체 약도"><div class="big"></div><button class="btn main" type="button">닫기</button></dialog>
+<dialog id="full" aria-label="약도 크게 보기"><div class="big" tabindex="0"></div><div class="bar"><button class="btn z" id="zout" type="button" aria-label="축소">−</button><button class="btn z" id="zin" type="button" aria-label="확대">+</button><button class="btn main" id="zclose" type="button">닫기</button></div></dialog>
 <style>
 footer{border-top:1px solid #d5d2c8;padding:22px 0 36px;font-size:14px;color:var(--muted)}
 .links{display:flex;gap:8px;margin-bottom:16px}
@@ -413,7 +414,6 @@ h2{font-size:19px}h3{font-size:15px}
     tabs.forEach(a=>{const on=a.hash==='#'+m;a.setAttribute('aria-selected',on);a.tabIndex=on?0:-1});
     panels.forEach(p=>p.classList.toggle('on',p.id==='p-'+m));
   };
-  const small=matchMedia('(max-width:860px)');
   const pick=m=>{show(m);try{history.replaceState(null,'','#'+m)}catch(e){}};
   tabs.forEach((a,i)=>{
     a.addEventListener('click',e=>{e.preventDefault();pick(a.hash.slice(1))});
@@ -424,11 +424,23 @@ h2{font-size:19px}h3{font-size:15px}
     li.addEventListener('mouseenter',()=>hot(li.dataset.k));
     li.addEventListener('mouseleave',()=>hot(''));
   });
-  const fit=()=>map.setAttribute('viewBox',small.matches?'0 118 400 302':'0 0 400 560');
-  fit();small.addEventListener('change',fit);
-  const dlg=document.getElementById('full');
-  document.getElementById('zoom').addEventListener('click',()=>{const c=map.cloneNode(true);c.removeAttribute('id');c.classList.add('whole');c.setAttribute('viewBox','0 0 400 560');dlg.firstElementChild.replaceChildren(c);dlg.showModal()});
-  dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('button'))dlg.close()});
+  // 약도 확대: 휴대폰에서 약도를 누르면 전체 화면으로 열고, 밀어서 이동하거나 +/-로 크기를 바꿉니다.
+  const dlg=document.getElementById('full'),box=dlg.querySelector('.big'),$=i=>document.getElementById(i);
+  let big,scale=1;const RATIO=560/400;
+  const base=()=>Math.min(box.clientWidth,box.clientHeight/RATIO);
+  const size=(k,fx,fy)=>{
+    if(fx===undefined){fx=(box.scrollLeft+box.clientWidth/2)/Math.max(box.scrollWidth,1);fy=(box.scrollTop+box.clientHeight/2)/Math.max(box.scrollHeight,1)}
+    scale=Math.min(4,Math.max(1,k));big.style.width=base()*scale+'px';big.style.height=base()*scale*RATIO+'px';
+    box.scrollLeft=box.scrollWidth*fx-box.clientWidth/2;box.scrollTop=box.scrollHeight*fy-box.clientHeight/2;
+    $('zout').disabled=scale<=1;$('zin').disabled=scale>=4;
+  };
+  const enlarge=()=>{big=map.cloneNode(true);big.removeAttribute('id');box.replaceChildren(big);dlg.showModal();size(1.6,.42,.5)};
+  $('zoom').addEventListener('click',enlarge);
+  map.addEventListener('click',()=>{if(matchMedia('(max-width:860px)').matches)enlarge()});
+  $('zin').addEventListener('click',()=>size(scale*1.4));
+  $('zout').addEventListener('click',()=>size(scale/1.4));
+  $('zclose').addEventListener('click',()=>dlg.close());
+  addEventListener('resize',()=>{if(dlg.open)size(scale)});
   addEventListener('hashchange',()=>show(location.hash.slice(1)));
   show(location.hash.slice(1));
   document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{

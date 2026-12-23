@@ -47,19 +47,19 @@ a{color:var(--purple)}
 <style>
 .page{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 76px auto;column-gap:56px;padding-top:32px;padding-bottom:56px}
 .hero{grid-column:1;grid-row:1;padding-bottom:20px}
-.tabs{grid-column:1;grid-row:2/4;align-self:start;position:sticky;top:0;z-index:3;background:var(--bg);padding:12px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tabs{grid-column:1;grid-row:2;align-self:start;padding:12px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .panels{grid-column:1;grid-row:3}
-.mapbox{grid-column:2;grid-row:1/4;align-self:start;position:sticky;top:24px;width:min(440px,calc((100vh - 110px)*.714))}
+.mapbox{grid-column:2;grid-row:1/4;align-self:start;width:min(440px,calc((100vh - 110px)*.714))}
 .logo{display:block;width:112px;height:auto}
 h1{font-size:44px;font-weight:700;letter-spacing:-1px;line-height:1.15;margin:28px 0 16px}
 .addr{font-size:18px;font-weight:600;line-height:1.45}
 .addrrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .addrrow .btn{flex:none}
-.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
-.apps a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 4px 14px;background:var(--card);border:1px solid var(--border);border-radius:14px;color:var(--text);font-weight:600;font-size:15px;line-height:1.2;text-decoration:none}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.apps a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 4px;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);font-weight:600;font-size:14px;line-height:1.2;text-decoration:none}
 .apps a:active{background:var(--purple-bg)}
-.apps svg{width:34px;height:34px}
-.tabs a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:#e6e3da;color:var(--text);font-weight:600;font-size:16px;text-decoration:none}
+.apps svg{width:20px;height:20px;flex:none}
+.tabs a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;background:#e6e3da;color:var(--text);font-weight:600;font-size:16px;text-decoration:none}
 .tabs a[aria-selected=true]{background:var(--purple);color:#fff}
 .tabs a[aria-selected=true][href="#car"]{background:#b03329}
 .tabs a[aria-selected=true][href="#taxi"]{background:#ffc62e;color:var(--text)}
@@ -89,7 +89,7 @@ dialog .btn{width:100%;margin-top:10px}
 .tip{background:#fff5d6;border-radius:14px;padding:18px 20px;margin-top:18px}
 .tip p{margin-top:4px}
 .walk{--c:var(--purple);list-style:none;margin-top:18px;counter-reset:n}
-#car .walk{--c:#c8453b}
+#p-car .walk{--c:#c8453b}
 .walk li{position:relative;padding:2px 0 20px 42px;counter-increment:n;cursor:pointer}
 .walk li::before{content:counter(n);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-size:14px;font-weight:700;line-height:28px;text-align:center;z-index:1}
 .walk li::after{content:"";position:absolute;left:13px;top:20px;bottom:-4px;width:2px;background:var(--c)}
@@ -119,19 +119,18 @@ dialog .btn{width:100%;margin-top:10px}
 @media(max-width:860px){
 .page{display:block;padding-top:20px;padding-bottom:36px}
 h1{font-size:34px;margin:20px 0 12px}.addr{font-size:17px}.hero{padding-bottom:12px}
-.tabs{margin:0 -18px;padding:10px 18px 8px}
+.tabs{padding:8px 0}
 .tabs a{min-height:46px;border-radius:12px;font-size:15px}
-.mapbox{top:64px;z-index:2;width:auto;margin:0 -18px;padding:0 18px 2px;background:var(--bg);box-shadow:0 8px 10px -8px rgba(26,26,24,.25)}
-.map{border-radius:14px;max-height:42vh}
+.mapbox{width:auto}
+.map{border-radius:14px}
 .map:not(.whole) .v87{display:none}
 .map .st9{transform:translateY(92px)}.map .st2{transform:translateY(-120px)}
-.big .map{max-height:none}.big .st9,.big .st2{transform:none}
+.big .st9,.big .st2{transform:none}
 #zoom{display:block;flex:none;min-height:44px;padding:6px 2px;border:0;background:none;color:var(--purple);font:600 14px var(--font);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .cap{font-size:14px;margin-top:0}
 .panel{padding:22px 18px;margin-top:14px!important}
 }
 @media(max-width:480px){.lines{grid-template-columns:minmax(0,1fr)}}
-@media(max-height:520px){.mapbox,.tabs{position:static}}
 </style>
 <main class="wrap page">
   <header class="hero">
@@ -144,7 +143,7 @@ h1{font-size:34px;margin:20px 0 12px}.addr{font-size:17px}.hero{padding-bottom:1
       <a data-app="tmap://route?rGoName=%EB%94%94%EC%8A%A4%ED%8A%B8%EB%A6%AD%ED%8A%B8%EC%BD%94%EB%A6%AC%EC%95%84&amp;rGoX=127.057991&amp;rGoY=37.509589" data-pkg="com.skt.tmap.ku" data-store="https://apps.apple.com/kr/app/id431589174" href="https://play.google.com/store/apps/details?id=com.skt.tmap.ku" target="_blank" rel="noopener"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3L30 30L17 24L4 30z" fill="#2f6bff"/><path d="M17 3V24L4 30z" fill="#12b8d6"/></svg>티맵</a>
     </div>
   </header>
-  <nav class="tabs" role="tablist" aria-label="이동 수단"><a role="tab" id="t-taxi" href="#taxi" aria-controls="taxi">택시</a><a role="tab" id="t-car" href="#car" aria-controls="car">차량·주차</a><a role="tab" id="t-subway" href="#subway" aria-controls="subway">지하철</a></nav>
+  <nav class="tabs" role="tablist" aria-label="이동 수단"><a role="tab" id="t-taxi" href="#taxi" aria-controls="p-taxi">택시</a><a role="tab" id="t-car" href="#car" aria-controls="p-car">차량·주차</a><a role="tab" id="t-subway" href="#subway" aria-controls="p-subway">지하철</a></nav>
   <figure class="mapbox"><svg class="map" id="map" data-mode="taxi" viewBox="0 0 400 560" role="img" aria-label="약도. 삼성역 5번 출구와 봉은사역 7번 출구에서 코엑스몰을 지나 도심공항터미널을 통과해 나온 뒤, 테헤란로87길 횡단보도를 건너 우회전하면 왼편에 M타워가 있습니다. 주차장 입구는 GS25와 하나은행 사이 골목에 있습니다."><defs><filter id="sh" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#33312c" flood-opacity=".3"/></filter></defs>
 <rect width="400" height="560" fill="#dddbd5"/>
 <rect x="-10" y="68" width="170" height="262" rx="10" fill="#efede8"/>
@@ -272,7 +271,7 @@ h1{font-size:34px;margin:20px 0 12px}.addr{font-size:17px}.hero{padding-bottom:1
     <figcaption class="cap"><span id="cap">M타워 앞, 도심공항터미널 맞은편에서 하차</span><button id="zoom" type="button">전체 약도</button></figcaption>
   </figure>
   <div class="panels">
-    <section class="panel" id="taxi" role="tabpanel" aria-labelledby="t-taxi">
+    <section class="panel" id="p-taxi" role="tabpanel" aria-labelledby="t-taxi">
       <h2>택시로 오실 때</h2>
       <p class="lead">목적지에 디스트릭트 또는 주소를 입력해 주세요.</p>
       <ul class="dest">
@@ -281,7 +280,7 @@ h1{font-size:34px;margin:20px 0 12px}.addr{font-size:17px}.hero{padding-bottom:1
       </ul>
       <div class="tip"><h3>참고사항</h3><p>기사님께 <b>"삼성 도심공항터미널 맞은편"</b>으로 말씀하시거나, M타워 건물에 있는 <b>시추안하우스 삼성점(1층)</b> 또는 <b>세란안과의원(2층)</b>에서 하차하시면 됩니다.</p></div>
     </section>
-    <section class="panel" id="car" role="tabpanel" aria-labelledby="t-car">
+    <section class="panel" id="p-car" role="tabpanel" aria-labelledby="t-car">
       <h2>차량으로 오실 때</h2>
       <p class="lead">M타워 주차장을 이용해 주세요. <b>주차장 입구는 건물 정면이 아닌 측면에 있습니다.</b></p>
       <ol class="walk">
@@ -313,7 +312,7 @@ h1{font-size:34px;margin:20px 0 12px}.addr{font-size:17px}.hero{padding-bottom:1
       <p class="src">요금과 운영 시간은 2026년 12월 23일 모두의주차장 기준이며 바뀔 수 있습니다. 당일권은 주차장에 들어가기 전에 모두의주차장에서 구매해야 적용됩니다.</p>
       </div>
     </section>
-    <section class="panel" id="subway" role="tabpanel" aria-labelledby="t-subway">
+    <section class="panel" id="p-subway" role="tabpanel" aria-labelledby="t-subway">
       <h2>지하철로 오실 때</h2>
       <p class="lead">두 역 모두 출구 쪽 연결 통로로 코엑스몰에 들어온 뒤, 도심공항터미널을 통과해 나오시면 됩니다.</p>
       <div class="lines">
@@ -347,6 +346,30 @@ footer{border-top:1px solid #d5d2c8;padding:22px 0 36px;font-size:14px;color:var
   </div>
   <p>d'strict 디스트릭트, 서울시 강남구 테헤란로87길 29 M타워 8·9·10층</p>
 </div></footer>
+<style>
+@media(max-width:860px){
+body{font-size:14px;line-height:1.55}
+.logo{width:92px}
+h1{font-size:26px;letter-spacing:-.6px;margin:16px 0 8px}
+h2{font-size:19px}h3{font-size:15px}
+.addr{font-size:14px}.lead{font-size:14px;margin-top:6px}
+.btn{font-size:13px;padding:6px 12px;border-radius:8px}
+.apps{margin-top:12px;gap:6px}.apps a{font-size:13px}.apps svg{width:18px;height:18px}
+.tabs{gap:6px}.tabs a{font-size:14px;min-height:44px}
+.cap,#zoom{font-size:13px}
+.panel{padding:18px 16px;margin-top:8px!important;border-radius:16px}
+.dest{margin-top:12px}.dest li{padding:9px 0}.dest b{font-size:15px}.dest span{font-size:12.5px}.dest .btn{min-width:60px}
+.tip{padding:14px 16px;margin-top:14px;border-radius:12px}
+.walk{margin-top:14px}.walk h3{font-size:14.5px}
+.walk li{padding:1px 0 16px 34px}.walk li::before{width:24px;height:24px;line-height:24px;font-size:12.5px}.walk li::after{left:11px}
+.fee{gap:12px 28px;padding:16px 0;margin-top:18px}.fee div span{font-size:12.5px}.fee strong{font-size:19px}.fee .row p{font-size:13.5px}
+.alt{padding:16px 14px}.lots li{padding:14px}.lots h4{font-size:14.5px}.lots p{font-size:13px}.lots .btn{margin-top:10px}
+.src{font-size:12.5px}
+.lines{margin-top:14px;gap:8px}.lines>div{padding:13px 14px;border-radius:12px}.lines p{font-size:13px}.tag{font-size:12px;margin-bottom:4px}
+.sec{margin-top:20px}
+.links .btn{min-height:44px}footer{font-size:12.5px;padding:18px 0 28px}#toast{font-size:13.5px}
+}
+</style>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 {
@@ -379,7 +402,7 @@ footer{border-top:1px solid #d5d2c8;padding:22px 0 36px;font-size:14px;color:var
       setTimeout(()=>{if(!document.hidden)offer('앱이 열리지 않나요?',store||web,store?'앱 설치하기':'웹에서 보기')},1500);
     });
   });
-  // 탭: 약도는 고정하고, 선택한 이동 수단의 경로와 설명을 함께 바꿉니다.
+  // 탭: 화면 위치는 그대로 두고, 선택한 이동 수단의 경로와 설명을 함께 바꿉니다.
   const map=document.getElementById('map'),cap=document.getElementById('cap'),tabs=[...document.querySelectorAll('.tabs a')],panels=[...document.querySelectorAll('.panel')];
   const caps={taxi:'M타워 앞, 도심공항터미널 맞은편에서 하차',car:'건물 측면 골목으로 들어가 주차',subway:'코엑스몰과 도심공항터미널을 지나 도보'};
   document.documentElement.classList.add('js');
@@ -388,11 +411,10 @@ footer{border-top:1px solid #d5d2c8;padding:22px 0 36px;font-size:14px;color:var
     if(!caps[m])m='taxi';
     map.dataset.mode=m;cap.textContent=caps[m];hot('');
     tabs.forEach(a=>{const on=a.hash==='#'+m;a.setAttribute('aria-selected',on);a.tabIndex=on?0:-1});
-    panels.forEach(p=>p.classList.toggle('on',p.id===m));
+    panels.forEach(p=>p.classList.toggle('on',p.id==='p-'+m));
   };
   const small=matchMedia('(max-width:860px)');
-  const top=()=>document.querySelector('.hero').getBoundingClientRect().bottom+scrollY;
-  const pick=m=>{show(m);try{history.replaceState(null,'','#'+m)}catch(e){}if(small.matches||scrollY>top())scrollTo({top:top(),behavior:'auto'})};
+  const pick=m=>{show(m);try{history.replaceState(null,'','#'+m)}catch(e){}};
   tabs.forEach((a,i)=>{
     a.addEventListener('click',e=>{e.preventDefault();pick(a.hash.slice(1))});
     a.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const n=tabs[(i+d+3)%3];pick(n.hash.slice(1));n.focus()}});

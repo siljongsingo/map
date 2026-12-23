@@ -39,7 +39,7 @@ a{color:var(--purple)}
 .btn:hover{opacity:.85}.btn:disabled{opacity:.35;cursor:default}
 :focus-visible{outline:3px solid var(--purple);outline-offset:2px}
 @media(max-width:768px){.wrap{padding:0 18px}h2{font-size:24px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.mover{display:none}}
 </style>
 </head>
 <body>
@@ -74,6 +74,8 @@ h1{font-size:29px;font-weight:700;letter-spacing:-.5px;line-height:1.2;white-spa
 .num.hot{transform:scale(1.55)}
 .flow path{animation:flow 1s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-10}}
+.drive{animation:drive .9s linear infinite}
+@keyframes drive{to{stroke-dashoffset:-14}}
 .cap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-top:6px;font-size:15px;font-weight:600;line-height:1.35}
 #zoom{display:none}
 dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg)}
@@ -236,8 +238,10 @@ dialog::backdrop{background:var(--bg)}
 <rect x="110" y="272" width="18" height="12" fill="#ffd35c"/>
 <text x="119" y="183" class="w" style="font-size:15px">M타워</text>
 <g class="m car">
-<path d="M160 346H43V338" fill="none" stroke="#c8453b" stroke-width="4" stroke-linejoin="round"/><path d="M43 329l-7 11h14z" fill="#c8453b"/>
-<g transform="translate(140 346)"><rect x="-8" y="-4.5" width="16" height="9" rx="3" fill="#c8453b"/><rect x="-3" y="-3.5" width="7" height="7" rx="1.5" fill="#fff" opacity=".75"/></g>
+<path d="M174 172V338Q174 346 166 346H51Q43 346 43 338" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M174 172V338Q174 346 166 346H51Q43 346 43 338" fill="none" stroke="#c8453b" stroke-width="6" stroke-linecap="round"/>
+<path class="drive" d="M174 172V338Q174 346 166 346H51Q43 346 43 338" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="5 9"/>
+<path d="M43 325l-10 14h20z" fill="#c8453b" stroke="#fff" stroke-width="2" stroke-linejoin="round" paint-order="stroke"/>
+<g class="mover"><rect x="-10" y="-6" width="20" height="12" rx="4" fill="#c8453b" stroke="#fff" stroke-width="2"/><rect x="0" y="-3.500" width="4" height="7" rx="1.2" fill="#fff"/><rect x="-6.500" y="-3" width="2.500" height="6" rx="1" fill="#fff" opacity=".7"/><animateMotion dur="4.5s" repeatCount="indefinite" rotate="auto" calcMode="linear" path="M174 172V338Q174 346 166 346H51Q43 346 43 334"/></g>
 <text x="46" y="376" class="red" style="font-size:13px">주차장 입구</text>
 <g class="num" id="c1"><circle cx="104" cy="346" r="10" fill="#c8453b" stroke="#fff" stroke-width="2.5"/><text x="104" y="350.5" class="w" style="font-size:12.5px">1</text></g>
 <g class="num" id="c2"><circle cx="43" cy="274" r="10" fill="#c8453b" stroke="#fff" stroke-width="2.5"/><text x="43" y="278.5" class="w" style="font-size:12.5px">2</text></g>
@@ -409,7 +413,7 @@ h2{font-size:19px}h3{font-size:15px}
   });
   // 탭: 화면 위치는 그대로 두고, 선택한 이동 수단의 경로와 설명을 함께 바꿉니다.
   const map=document.getElementById('map'),cap=document.getElementById('cap'),tabs=[...document.querySelectorAll('.tabs a')],panels=[...document.querySelectorAll('.panel')];
-  const caps={taxi:'M타워 앞, 도심공항터미널 맞은편에서 하차',car:'건물 측면 골목으로 들어가 주차',subway:'코엑스몰과 도심공항터미널을 지나 도보'};
+  const caps={taxi:'M타워 앞, 도심공항터미널 맞은편에서 하차',car:'M타워 앞에서 측면 골목으로 들어가 주차',subway:'코엑스몰과 도심공항터미널을 지나 도보'};
   document.documentElement.classList.add('js');
   const hot=k=>map.querySelectorAll('.num').forEach(n=>n.classList.toggle('hot',n.id===k));
   const show=m=>{

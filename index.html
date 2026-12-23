@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>디스트릭트 오시는 길</title>
+<meta name="claude:search" content="디스트릭트(M타워 8·9·10층) 방문객용 오시는 길 안내 페이지. 일러스트 약도와 네이버지도, 카카오맵, 티맵 바로가기, 택시 목적지 검색어, M타워 주차와 주변 추천 주차장, 지하철역에서 코엑스몰을 지나 오는 길을 안내합니다. 방문 안내, 찾아오시는 길, 주차 안내.">
+<meta name="description" content="서울시 강남구 테헤란로87길 29 M타워 8·9·10층. 택시, 주차, 지하철 안내">
+<link rel="canonical" href="https://siljongsingo.github.io/map/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="d'strict">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="디스트릭트 오시는 길">
+<meta property="og:description" content="서울시 강남구 테헤란로87길 29 M타워 8·9·10층. 택시, 주차, 지하철 안내">
+<meta property="og:url" content="https://siljongsingo.github.io/map/">
+<meta property="og:image" content="https://siljongsingo.github.io/map/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="d'strict 로고">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="format-detection" content="telephone=no">
+<style>
+@import url('https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+:root{color-scheme:light;--bg:#f6f5f0;--card:#fff;--border:#e8e6df;--text:#1a1a18;--muted:#5f5e58;--red:#A32D2D;--red-bg:#FCEBEB;--purple:#534AB7;--purple-bg:#EEEDFE;--l2:#1f8a3b;--l9:#8a6a1c;--radius:10px;
+--font:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic','맑은 고딕',Arial,sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{font:300 16px/1.6 var(--font);background:var(--bg);color:var(--text);word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h2{font-size:28px;font-weight:700;letter-spacing:-.5px;line-height:1.25}
+h3{font-size:18px;font-weight:700;line-height:1.4}
+b,strong{font-weight:700}
+p,li{font-weight:400}
+a{color:var(--purple)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--text);background:var(--card);color:var(--text);font:600 15px/1.3 var(--font);text-decoration:none;cursor:pointer}
+.btn.main{background:var(--purple);border-color:var(--purple);color:#fff}
+.btn:hover{opacity:.85}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+@media(max-width:768px){.wrap{padding:0 18px}h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.page{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 76px auto;column-gap:56px;padding-top:32px;padding-bottom:56px}
+.hero{grid-column:1;grid-row:1;padding-bottom:20px}
+.tabs{grid-column:1;grid-row:2/4;align-self:start;position:sticky;top:0;z-index:3;background:var(--bg);padding:12px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.panels{grid-column:1;grid-row:3}
+.mapbox{grid-column:2;grid-row:1/4;align-self:start;position:sticky;top:24px;width:min(440px,calc((100vh - 110px)*.714))}
+.logo{display:block;width:112px;height:auto}
+h1{font-size:44px;font-weight:700;letter-spacing:-1px;line-height:1.15;margin:28px 0 16px}
+.addr{font-size:18px;font-weight:600;line-height:1.45}
+.addrrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.addrrow .btn{flex:none}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+.apps a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 4px 14px;background:var(--card);border:1px solid var(--border);border-radius:14px;color:var(--text);font-weight:600;font-size:15px;line-height:1.2;text-decoration:none}
+.apps a:active{background:var(--purple-bg)}
+.apps svg{width:34px;height:34px}
+.tabs a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:#e6e3da;color:var(--text);font-weight:600;font-size:16px;text-decoration:none}
+.tabs a[aria-selected=true]{background:var(--purple);color:#fff}
+.tabs a[aria-selected=true][href="#car"]{background:#b03329}
+.tabs a[aria-selected=true][href="#taxi"]{background:#ffc62e;color:var(--text)}
+.map{display:block;width:100%;height:auto;border-radius:20px}
+.map text{font-family:var(--font);font-weight:700;text-anchor:middle;fill:#3a3833}
+.map .w{fill:#fff}.map .red{fill:#b03329}.map .road{fill:#8a877f;font-weight:600}
+.m{opacity:0;transition:opacity .25s}
+[data-mode=taxi] .m.taxi,[data-mode=car] .m.car,[data-mode=subway] .m.subway{opacity:1}
+.num{transform-box:fill-box;transform-origin:center;transition:transform .2s}
+.num.hot{transform:scale(1.55)}
+.flow path{animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-10}}
+.cap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-top:6px;font-size:15px;font-weight:600;line-height:1.35}
+#zoom{display:none}
+dialog{border:0;border-radius:20px;padding:14px;margin:auto;width:min(94vw,calc((100dvh - 110px)*.714));background:var(--bg)}
+dialog::backdrop{background:rgba(26,26,24,.65)}
+dialog .btn{width:100%;margin-top:10px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;margin-top:4px}
+.panel+.panel{margin-top:16px}
+.js .panel{display:none;margin-top:4px}.js .panel.on{display:block}
+.lead{margin-top:8px;font-size:17px}
+.dest{list-style:none;margin-top:16px;border-top:1px solid var(--border)}
+.dest li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.dest b{display:block;font-size:19px;line-height:1.35}
+.dest span{font-size:14px;font-weight:400;color:var(--muted)}
+.dest .btn{flex:none;min-width:72px}
+.tip{background:#fff5d6;border-radius:14px;padding:18px 20px;margin-top:18px}
+.tip p{margin-top:4px}
+.walk{--c:var(--purple);list-style:none;margin-top:18px;counter-reset:n}
+#car .walk{--c:#c8453b}
+.walk li{position:relative;padding:2px 0 20px 42px;counter-increment:n;cursor:pointer}
+.walk li::before{content:counter(n);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-size:14px;font-weight:700;line-height:28px;text-align:center;z-index:1}
+.walk li::after{content:"";position:absolute;left:13px;top:20px;bottom:-4px;width:2px;background:var(--c)}
+.walk li:last-child{padding-bottom:0}
+.walk li:last-child::after{display:none}
+.walk h3{font-size:17px}
+.walk .end{font-weight:700}
+.fee{display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;padding:20px 0;margin-top:22px;border-top:1px solid var(--border)}
+.fee div span{display:block;font-size:14px;color:var(--muted);font-weight:500}
+.fee strong{font-size:24px;letter-spacing:-.5px;line-height:1.3}
+.fee .row{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.fee .row .btn{flex:1;padding:8px 6px}.fee .row p{width:100%;font-weight:600;font-size:15px}
+.alt{background:var(--red-bg);border-radius:14px;padding:20px}
+.alt h3{color:var(--red)}
+.lots{list-style:none;display:grid;gap:10px;margin:14px 0 12px}
+.lots li{background:var(--card);border-radius:10px;padding:18px}
+.lots h4{font-size:17px;font-weight:700;margin-bottom:4px}
+.lots p{font-size:15px}
+.lots .no{color:var(--red);font-weight:600;margin-top:4px}
+.lots .btn{width:100%;margin-top:14px}
+.src{font-size:14px;color:var(--muted)}
+.lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.lines>div{background:var(--bg);border-radius:14px;padding:16px}
+.lines p{font-size:15px;margin-top:4px}
+.tag{display:inline-block;color:#fff;font-size:14px;font-weight:600;padding:2px 10px;border-radius:20px;margin-bottom:6px}
+.sec{margin-top:26px}
+@media(max-width:860px){
+.page{display:block;padding-top:20px;padding-bottom:36px}
+h1{font-size:34px;margin:20px 0 12px}.addr{font-size:17px}.hero{padding-bottom:12px}
+.tabs{margin:0 -18px;padding:10px 18px 8px}
+.tabs a{min-height:46px;border-radius:12px;font-size:15px}
+.mapbox{top:64px;z-index:2;width:auto;margin:0 -18px;padding:0 18px 2px;background:var(--bg);box-shadow:0 8px 10px -8px rgba(26,26,24,.25)}
+.map{border-radius:14px;max-height:42vh}
+.map:not(.whole) .v87{display:none}
+.map .st9{transform:translateY(92px)}.map .st2{transform:translateY(-120px)}
+.big .map{max-height:none}.big .st9,.big .st2{transform:none}
+#zoom{display:block;flex:none;min-height:44px;padding:6px 2px;border:0;background:none;color:var(--purple);font:600 14px var(--font);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.cap{font-size:14px;margin-top:0}
+.panel{padding:22px 18px;margin-top:14px!important}
+}
+@media(max-width:480px){.lines{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:520px){.mapbox,.tabs{position:static}}
+</style>
+<main class="wrap page">
+  <header class="hero">
+    <img class="logo" width="120" height="30" alt="d'strict" src="data:image/png;base64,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">
+    <h1>디스트릭트<br>오시는 길</h1>
+    <div class="addrrow"><p class="addr">서울시 강남구 테헤란로87길 29<br>M타워 8·9·10층 (삼성동)</p><button class="btn" type="button" data-copy="서울시 강남구 테헤란로87길 29">복사</button></div>
+    <div class="apps" aria-label="지도 앱으로 열기">
+      <a data-app="nmap://place?lat=37.509589&amp;lng=127.057991&amp;name=%EB%94%94%EC%8A%A4%ED%8A%B8%EB%A6%AD%ED%8A%B8%EC%BD%94%EB%A6%AC%EC%95%84&amp;appname=https%3A%2F%2Fsiljongsingo.github.io%2Fmap%2F" data-pkg="com.nhn.android.nmap" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EB%94%94%EC%8A%A4%ED%8A%B8%EB%A6%AD%ED%8A%B8%EC%BD%94%EB%A6%AC%EC%95%84"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2a11 11 0 0 1 11 11c0 8-11 19-11 19S6 21 6 13A11 11 0 0 1 17 2z" fill="#03a94d"/><circle cx="17" cy="13" r="4.500" fill="#fff"/></svg>네이버지도</a>
+      <a data-app="kakaomap://place?id=496318918" data-pkg="net.daum.android.map" target="_blank" rel="noopener" href="https://map.kakao.com/link/map/496318918"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2a11 11 0 0 1 11 11c0 8-11 19-11 19S6 21 6 13A11 11 0 0 1 17 2z" fill="#fbd300"/><circle cx="17" cy="13" r="4.500" fill="#2467e6"/></svg>카카오맵</a>
+      <a data-app="tmap://route?rGoName=%EB%94%94%EC%8A%A4%ED%8A%B8%EB%A6%AD%ED%8A%B8%EC%BD%94%EB%A6%AC%EC%95%84&amp;rGoX=127.057991&amp;rGoY=37.509589" data-pkg="com.skt.tmap.ku" data-store="https://apps.apple.com/kr/app/id431589174" href="https://play.google.com/store/apps/details?id=com.skt.tmap.ku" target="_blank" rel="noopener"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3L30 30L17 24L4 30z" fill="#2f6bff"/><path d="M17 3V24L4 30z" fill="#12b8d6"/></svg>티맵</a>
+    </div>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="이동 수단"><a role="tab" id="t-taxi" href="#taxi" aria-controls="taxi">택시</a><a role="tab" id="t-car" href="#car" aria-controls="car">차량·주차</a><a role="tab" id="t-subway" href="#subway" aria-controls="subway">지하철</a></nav>
+  <figure class="mapbox"><svg class="map" id="map" data-mode="taxi" viewBox="0 0 400 560" role="img" aria-label="약도. 삼성역 5번 출구와 봉은사역 7번 출구에서 코엑스몰을 지나 도심공항터미널을 통과해 나온 뒤, 테헤란로87길 횡단보도를 건너 우회전하면 왼편에 M타워가 있습니다. 주차장 입구는 GS25와 하나은행 사이 골목에 있습니다."><defs><filter id="sh" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#33312c" flood-opacity=".3"/></filter></defs>
+<rect width="400" height="560" fill="#dddbd5"/>
+<rect x="-10" y="68" width="170" height="262" rx="10" fill="#efede8"/>
+<rect x="-10" y="362" width="170" height="138" rx="10" fill="#efede8"/>
+<rect x="204" y="68" width="154" height="432" rx="10" fill="#efede8"/>
+<rect x="-10" y="-10" width="170" height="36" rx="10" fill="#efede8"/>
+<rect x="204" y="-10" width="154" height="36" rx="10" fill="#efede8"/>
+<rect x="400" y="68" width="20" height="432" rx="10" fill="#efede8"/>
+<rect x="-10" y="542" width="170" height="40" rx="10" fill="#efede8"/>
+<rect x="204" y="542" width="154" height="40" rx="10" fill="#efede8"/>
+<g fill="#fff"><path d="M0 32H400V62H0zM0 506H400V536H0zM166 0H198V560H166zM364 0H394V560H364zM0 336H166V356H0z"/></g>
+<g stroke="#d6d3cc" stroke-width="1.5" stroke-dasharray="8 7"><path d="M0 47H32M92 47H160M204 47H400M0 521H32M92 521H160M204 521H400M182 70V352M182 484V500M379 70V500"/></g>
+<path d="M169 362H195M169 369H195M169 383H195M169 390H195" stroke="#b3b0aa" stroke-width="4"/>
+<g transform="translate(174 120) rotate(90)"><rect x="-8" y="-4.5" width="16" height="9" rx="3" fill="#bab7b0"/><rect x="-3" y="-3.5" width="7" height="7" rx="1.5" fill="#fff" opacity=".75"/></g>
+<g transform="translate(190 230) rotate(90)"><rect x="-8" y="-4.5" width="16" height="9" rx="3" fill="#bab7b0"/><rect x="-3" y="-3.5" width="7" height="7" rx="1.5" fill="#fff" opacity=".75"/></g>
+<g transform="translate(372 250) rotate(90)"><rect x="-8" y="-4.5" width="16" height="9" rx="3" fill="#bab7b0"/><rect x="-3" y="-3.5" width="7" height="7" rx="1.5" fill="#fff" opacity=".75"/></g>
+<g transform="translate(90 54)"><rect x="-8" y="-4.5" width="16" height="9" rx="3" fill="#bab7b0"/><rect x="-3" y="-3.5" width="7" height="7" rx="1.5" fill="#fff" opacity=".75"/></g>
+<g transform="translate(110 514)"><rect x="-8" y="-4.5" width="16" height="9" rx="3" fill="#bab7b0"/><rect x="-3" y="-3.5" width="7" height="7" rx="1.5" fill="#fff" opacity=".75"/></g>
+<ellipse cx="16" cy="90.3" rx="6.3" ry="2.7" fill="#33312c" opacity=".12"/><circle cx="14" cy="84" r="6.3" fill="#c3cdbd"/><circle cx="12.2" cy="82.2" r="3.6" fill="#d0d8cb"/>
+<ellipse cx="36" cy="97.7" rx="7.7" ry="3.3" fill="#33312c" opacity=".12"/><circle cx="34" cy="90" r="7.7" fill="#c3cdbd"/><circle cx="31.8" cy="87.8" r="4.4" fill="#d0d8cb"/>
+<ellipse cx="22" cy="229.0" rx="7.0" ry="3.0" fill="#33312c" opacity=".12"/><circle cx="20" cy="222" r="7.0" fill="#c3cdbd"/><circle cx="18.0" cy="220.0" r="4.0" fill="#d0d8cb"/>
+<ellipse cx="52" cy="242.3" rx="6.3" ry="2.7" fill="#33312c" opacity=".12"/><circle cx="50" cy="236" r="6.3" fill="#c3cdbd"/><circle cx="48.2" cy="234.2" r="3.6" fill="#d0d8cb"/>
+<ellipse cx="68" cy="133.6" rx="5.6" ry="2.4" fill="#33312c" opacity=".12"/><circle cx="66" cy="128" r="5.6" fill="#c3cdbd"/><circle cx="64.4" cy="126.4" r="3.2" fill="#d0d8cb"/>
+<ellipse cx="16" cy="491.0" rx="7.0" ry="3.0" fill="#33312c" opacity=".12"/><circle cx="14" cy="484" r="7.0" fill="#c3cdbd"/><circle cx="12.0" cy="482.0" r="4.0" fill="#d0d8cb"/>
+<ellipse cx="36" cy="481.6" rx="5.6" ry="2.4" fill="#33312c" opacity=".12"/><circle cx="34" cy="476" r="5.6" fill="#c3cdbd"/><circle cx="32.4" cy="474.4" r="3.2" fill="#d0d8cb"/>
+<ellipse cx="142" cy="490.3" rx="6.3" ry="2.7" fill="#33312c" opacity=".12"/><circle cx="140" cy="484" r="6.3" fill="#c3cdbd"/><circle cx="138.2" cy="482.2" r="3.6" fill="#d0d8cb"/>
+<ellipse cx="30" cy="411.0" rx="7.0" ry="3.0" fill="#33312c" opacity=".12"/><circle cx="28" cy="404" r="7.0" fill="#c3cdbd"/><circle cx="26.0" cy="402.0" r="4.0" fill="#d0d8cb"/>
+<ellipse cx="58" cy="477.7" rx="7.7" ry="3.3" fill="#33312c" opacity=".12"/><circle cx="56" cy="470" r="7.7" fill="#c3cdbd"/><circle cx="53.8" cy="467.8" r="4.4" fill="#d0d8cb"/>
+<ellipse cx="216" cy="182.3" rx="6.3" ry="2.7" fill="#33312c" opacity=".12"/><circle cx="214" cy="176" r="6.3" fill="#c3cdbd"/><circle cx="212.2" cy="174.2" r="3.6" fill="#d0d8cb"/>
+<ellipse cx="32" cy="444.9" rx="4.9" ry="2.1" fill="#33312c" opacity=".12"/><circle cx="30" cy="440" r="4.9" fill="#c3cdbd"/><circle cx="28.6" cy="438.6" r="2.8" fill="#d0d8cb"/>
+<path d="M12 178h51v-58l-7 -6z" fill="#33312c" opacity=".13"/>
+<rect x="8" y="112" width="44" height="66" rx="3" fill="#cfcbc2"/><rect x="8" y="112" width="44" height="26" rx="3" fill="#e2dfd8"/>
+<path d="M14 145H46" stroke="#e9e7e1" stroke-width="4" stroke-dasharray="7 4"/>
+<path d="M14 154H46" stroke="#e9e7e1" stroke-width="4" stroke-dasharray="7 4"/>
+<path d="M14 163H46" stroke="#e9e7e1" stroke-width="4" stroke-dasharray="7 4"/>
+<path d="M14 172H46" stroke="#e9e7e1" stroke-width="4" stroke-dasharray="7 4"/>
+<path d="M72 120h95v-36l-7 -6z" fill="#33312c" opacity=".13"/>
+<rect x="68" y="76" width="88" height="44" rx="3" fill="#c4c0b6"/><rect x="68" y="76" width="88" height="24" rx="3" fill="#dbd8d0"/>
+<path d="M74 107H150" stroke="#e9e7e1" stroke-width="4" stroke-dasharray="7 4"/>
+<text x="112" y="93" class="" style="font-size:13px">투썸플레이스</text>
+<path d="M100 328h67v-28l-7 -6z" fill="#33312c" opacity=".13"/>
+<rect x="96" y="292" width="60" height="36" rx="3" fill="#c4c0b6"/><rect x="96" y="292" width="60" height="20" rx="3" fill="#dbd8d0"/>
+<text x="126" y="307" class="" style="font-size:13px">GS25</text>
+<path d="M72 440h95v-40l-7 -6z" fill="#33312c" opacity=".13"/>
+<rect x="68" y="392" width="88" height="48" rx="3" fill="#c4c0b6"/><rect x="68" y="392" width="88" height="24" rx="3" fill="#dbd8d0"/>
+<path d="M74 423H150" stroke="#e9e7e1" stroke-width="4" stroke-dasharray="7 4"/>
+<path d="M74 433H150" stroke="#e9e7e1" stroke-width="4" stroke-dasharray="7 4"/>
+<text x="112" y="409" class="" style="font-size:13px">하나은행</text>
+<rect x="12" y="258" width="62" height="70" rx="6" fill="#fff" stroke="#c8453b" stroke-width="2" /><path d="M24 264v18M37 264v18M50 264v18M63 264v18" stroke="#e7c9c6" stroke-width="2"/><rect x="31" y="290" width="24" height="24" rx="6" fill="#c8453b"/>
+<text x="43" y="308" class="w" style="font-size:17px">P</text>
+<path d="M212 154h87v-64l-7 -6z" fill="#33312c" opacity=".13"/>
+<rect x="208" y="82" width="80" height="72" rx="3" fill="#c4c0b6"/><rect x="208" y="82" width="80" height="30" rx="3" fill="#dbd8d0"/>
+<path d="M214 119H282" stroke="#e9e7e1" stroke-width="4" stroke-dasharray="7 4"/>
+<path d="M214 128H282" stroke="#e9e7e1" stroke-width="4" stroke-dasharray="7 4"/>
+<path d="M214 137H282" stroke="#e9e7e1" stroke-width="4" stroke-dasharray="7 4"/>
+<path d="M214 146H282" stroke="#e9e7e1" stroke-width="4" stroke-dasharray="7 4"/>
+<text x="248" y="102" class="" style="font-size:12.5px">도심공항타워</text>
+<path d="M212 416h87v-204l-7 -6z" fill="#33312c" opacity=".13"/>
+<rect x="208" y="204" width="80" height="212" rx="3" fill="#c4c0b6"/><rect x="208" y="204" width="80" height="192" rx="3" fill="#dbd8d0"/>
+<path d="M214 403H282" stroke="#e9e7e1" stroke-width="4" stroke-dasharray="7 4"/>
+<rect x="286" y="360" width="16" height="32" fill="#dbd8d0"/>
+<text x="248" y="284" class="" style="font-size:13px">도심공항</text>
+<text x="248" y="301" class="" style="font-size:13px">터미널</text>
+<path d="M212 494h87v-56l-7 -6z" fill="#33312c" opacity=".13"/>
+<rect x="208" y="430" width="80" height="64" rx="3" fill="#c4c0b6"/><rect x="208" y="430" width="80" height="42" rx="3" fill="#dbd8d0"/>
+<path d="M214 479H282" stroke="#e9e7e1" stroke-width="4" stroke-dasharray="7 4"/>
+<path d="M214 489H282" stroke="#e9e7e1" stroke-width="4" stroke-dasharray="7 4"/>
+<text x="248" y="448" class="" style="font-size:13px">현대</text>
+<text x="248" y="464" class="" style="font-size:13px">백화점</text>
+<path d="M302 490h65v-400l-7 -6z" fill="#33312c" opacity=".13"/>
+<rect x="298" y="82" width="58" height="408" rx="3" fill="#c4c0b6"/><rect x="298" y="82" width="58" height="364" rx="3" fill="#dbd8d0"/>
+<path d="M304 453H350" stroke="#e9e7e1" stroke-width="4" stroke-dasharray="7 4"/>
+<path d="M304 463H350" stroke="#e9e7e1" stroke-width="4" stroke-dasharray="7 4"/>
+<path d="M304 473H350" stroke="#e9e7e1" stroke-width="4" stroke-dasharray="7 4"/>
+<path d="M304 483H350" stroke="#e9e7e1" stroke-width="4" stroke-dasharray="7 4"/>
+<text x="320" y="250" class="" style="font-size:14px">코엑스</text>
+<path d="M86 284h81v-112l-7 -6z" fill="#33312c" opacity=".13"/>
+<rect x="82" y="164" width="74" height="120" rx="3" fill="#4a40ad"/><rect x="82" y="164" width="74" height="28" rx="3" fill="#6d63d0"/>
+<path d="M89 199H149" stroke="#ffd35c" stroke-width="5" stroke-dasharray="60"/>
+<path d="M89 208H149" stroke="#ffd35c" stroke-width="5" stroke-dasharray="60"/>
+<path d="M89 217H149" stroke="#ffd35c" stroke-width="5" stroke-dasharray="60"/>
+<path d="M89 226H149" stroke="#8a82dc" stroke-width="5" stroke-dasharray="8 5"/>
+<path d="M89 235H149" stroke="#8a82dc" stroke-width="5" stroke-dasharray="8 5"/>
+<path d="M89 244H149" stroke="#8a82dc" stroke-width="5" stroke-dasharray="8 5"/>
+<path d="M89 253H149" stroke="#8a82dc" stroke-width="5" stroke-dasharray="8 5"/>
+<path d="M89 262H149" stroke="#8a82dc" stroke-width="5" stroke-dasharray="8 5"/>
+<path d="M89 271H149" stroke="#8a82dc" stroke-width="5" stroke-dasharray="8 5"/>
+<rect x="110" y="272" width="18" height="12" fill="#ffd35c"/>
+<text x="119" y="183" class="w" style="font-size:15px">M타워</text>
+<g class="m car">
+<path d="M160 346H43V338" fill="none" stroke="#c8453b" stroke-width="4" stroke-linejoin="round"/><path d="M43 329l-7 11h14z" fill="#c8453b"/>
+<g transform="translate(140 346)"><rect x="-8" y="-4.5" width="16" height="9" rx="3" fill="#c8453b"/><rect x="-3" y="-3.5" width="7" height="7" rx="1.5" fill="#fff" opacity=".75"/></g>
+<text x="46" y="376" class="red" style="font-size:13px">주차장 입구</text>
+<g class="num" id="c1"><circle cx="104" cy="346" r="10" fill="#c8453b" stroke="#fff" stroke-width="2.5"/><text x="104" y="350.5" class="w" style="font-size:12.5px">1</text></g>
+<g class="num" id="c2"><circle cx="43" cy="274" r="10" fill="#c8453b" stroke="#fff" stroke-width="2.5"/><text x="43" y="278.5" class="w" style="font-size:12.5px">2</text></g>
+<g class="num" id="c3"><circle cx="119" cy="240" r="10" fill="#c8453b" stroke="#fff" stroke-width="2.5"/><text x="119" y="244.5" class="w" style="font-size:12.5px">3</text></g>
+<rect x="238" y="320" width="20" height="20" rx="5" fill="#fff" stroke="#c8453b" stroke-width="2"/><text x="248" y="335" class="red" style="font-size:14px">P</text>
+<rect x="138" y="58" width="20" height="20" rx="5" fill="#fff" stroke="#c8453b" stroke-width="2"/><text x="148" y="73" class="red" style="font-size:14px">P</text>
+</g>
+<g class="m taxi"><path d="M173 70V224" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M173 70V224" fill="none" stroke="#1a1a18" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/><g transform="translate(173 246) rotate(180)"><rect x="-9" y="-17" width="18" height="34" rx="6" fill="#ffc62e" stroke="#1a1a18" stroke-width="1.5"/><rect x="-6" y="-8" width="12" height="6" rx="2" fill="#1a1a18"/><rect x="-6" y="8" width="12" height="4" rx="1.5" fill="#1a1a18"/><rect x="-4" y="-1" width="8" height="5" rx="1" fill="#fff"/></g><g filter="url(#sh)"><path d="M194 232h70a8 8 0 0 1 8 8v12a8 8 0 0 1 -8 8h-70a8 8 0 0 1 -8 -8v-2l-5 -4l5 -4v-2a8 8 0 0 1 8 -8z" fill="#ffc62e"/></g>
+<text x="229" y="250.5" class="" style="font-size:13px">택시 하차</text>
+</g>
+<g class="m subway">
+<path d="M345 62V506M345 376H161V270" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M345 62V506M345 376H161V270" fill="none" stroke="#534AB7" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<g class="flow" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 9"><path d="M345 62V376H161V270"/><path d="M345 506V376"/></g>
+<g class="num" id="w1"><circle cx="345" cy="320" r="10" fill="#534AB7" stroke="#fff" stroke-width="2.5"/><text x="345" y="324.5" class="w" style="font-size:12.5px">1</text></g>
+<g class="num" id="w2"><circle cx="248" cy="376" r="10" fill="#534AB7" stroke="#fff" stroke-width="2.5"/><text x="248" y="380.5" class="w" style="font-size:12.5px">2</text></g>
+<g class="num" id="w3"><circle cx="161" cy="346" r="10" fill="#534AB7" stroke="#fff" stroke-width="2.5"/><text x="161" y="350.5" class="w" style="font-size:12.5px">3</text></g>
+<g class="num" id="w4"><circle cx="161" cy="270" r="10" fill="#534AB7" stroke="#fff" stroke-width="2.5"/><text x="161" y="274.5" class="w" style="font-size:12.5px">4</text></g>
+</g>
+<g filter="url(#sh)"><path d="M54 124h130a8 8 0 0 1 8 8v16a8 8 0 0 1 -8 8h-58l-7 9l-7 -9h-58a8 8 0 0 1 -8 -8v-16a8 8 0 0 1 8 -8z" fill="#1a1a18"/></g>
+<text x="119" y="145" class="w" style="font-size:13px">디스트릭트 8·9·10층</text>
+<g class="m subway st9">
+<g filter="url(#sh)"><rect x="252" y="31" width="142" height="32" rx="16" fill="#a87d1b"/></g><circle cx="268" cy="47" r="11" fill="#fff"/><text x="268" y="52" style="font-size:14px;fill:#a87d1b">9</text>
+<text x="334.0" y="52" class="w" style="font-size:13px">봉은사역 7번 출구</text>
+</g>
+<g class="m subway st2">
+<g filter="url(#sh)"><rect x="264" y="505" width="130" height="32" rx="16" fill="#1f8a3b"/></g><circle cx="280" cy="521" r="11" fill="#fff"/><text x="280" y="526" style="font-size:14px;fill:#1f8a3b">2</text>
+<text x="340.0" y="526" class="w" style="font-size:13px">삼성역 5번 출구</text>
+</g>
+<text x="60" y="51" class="road" style="font-size:11.5px">봉은사로</text>
+<text x="60" y="525" class="road" style="font-size:11.5px">테헤란로</text>
+<text class="road v87" transform="translate(186 444) rotate(-90)" style="font-size:11.5px">테헤란로87길</text>
+</svg>
+    <figcaption class="cap"><span id="cap">M타워 앞, 도심공항터미널 맞은편에서 하차</span><button id="zoom" type="button">전체 약도</button></figcaption>
+  </figure>
+  <div class="panels">
+    <section class="panel" id="taxi" role="tabpanel" aria-labelledby="t-taxi">
+      <h2>택시로 오실 때</h2>
+      <p class="lead">목적지에 디스트릭트 또는 주소를 입력해 주세요.</p>
+      <ul class="dest">
+        <li><div><b>디스트릭트</b><span>M타워 8·9·10층</span></div><button class="btn" type="button" data-copy="디스트릭트">복사</button></li>
+        <li><div><b>테헤란로87길 29</b><span>건물 주소</span></div><button class="btn" type="button" data-copy="서울시 강남구 테헤란로87길 29">복사</button></li>
+      </ul>
+      <div class="tip"><h3>참고사항</h3><p>기사님께 <b>"삼성 도심공항터미널 맞은편"</b>으로 말씀하시거나, M타워 건물에 있는 <b>시추안하우스 삼성점(1층)</b> 또는 <b>세란안과의원(2층)</b>에서 하차하시면 됩니다.</p></div>
+    </section>
+    <section class="panel" id="car" role="tabpanel" aria-labelledby="t-car">
+      <h2>차량으로 오실 때</h2>
+      <p class="lead">M타워 주차장을 이용해 주세요. <b>주차장 입구는 건물 정면이 아닌 측면에 있습니다.</b></p>
+      <ol class="walk">
+        <li data-k="c1"><h3>측면 골목으로 진입</h3><p>테헤란로87길에서 GS25와 하나은행 사이 골목(삼성로96길)으로 들어오시면 주차장 입구가 있습니다.</p></li>
+        <li data-k="c2"><h3>1층에서 주차권 받기</h3><p>주차 후 1층 주차장에서 주차권을 받아 미팅 장소로 와 주세요.</p></li>
+        <li data-k="c3"><h3>미팅 후 도장 받기</h3><p>미팅이 끝난 뒤 담당자에게 주차권을 보여 주시면 30분 무료 주차 도장을 찍어 드립니다.</p></li>
+      </ol>
+      <div class="fee">
+      <div><span>주차 지원</span><strong>30분 무료</strong></div>
+      <div><span>30분 이후</span><strong>10분당 1,000원</strong></div>
+      <div class="row" aria-label="M타워 주차장 길찾기">
+        <p>M타워 주차장 길찾기</p>
+        <a class="btn" data-app="nmap://place?lat=37.509395&amp;lng=127.058095&amp;name=M%ED%83%80%EC%9B%8C%20%EC%A3%BC%EC%B0%A8%EC%9E%A5&amp;appname=https%3A%2F%2Fsiljongsingo.github.io%2Fmap%2F" data-pkg="com.nhn.android.nmap" target="_blank" rel="noopener" href="https://map.naver.com/v5/search/m%ED%83%80%EC%9B%8C%20%EC%A3%BC%EC%B0%A8%EC%9E%A5/place/20633733?placePath=%3Fentry=pll%26from=nx%26fromNxList=true&amp;c=14144070.5669987,4511058.0765863,15,0,0,0,dh">네이버지도</a>
+        <a class="btn" data-app="kakaomap://place?id=20593695" data-pkg="net.daum.android.map" target="_blank" rel="noopener" href="https://map.kakao.com/link/map/20593695">카카오맵</a>
+        <a class="btn" data-app="tmap://route?rGoName=M%ED%83%80%EC%9B%8C%20%EC%A3%BC%EC%B0%A8%EC%9E%A5&amp;rGoX=127.058095&amp;rGoY=37.509395" data-pkg="com.skt.tmap.ku" data-store="https://apps.apple.com/kr/app/id431589174" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.skt.tmap.ku">티맵</a>
+      </div>
+    </div>
+      <div class="alt">
+        <h3>만차이거나 대형 SUV인 경우</h3>
+        <p>아래 주차장을 이용해 주세요. 대형 SUV는 기계식인 금강타워3에 들어갈 수 없는 차종이 있습니다.</p>
+        <ul class="lots">
+        <li><h4>한국도심공항터미널</h4><p>M타워 길 건너편</p>
+          <a class="btn" data-app="kakaomap://search?q=%ED%95%9C%EA%B5%AD%EB%8F%84%EC%8B%AC%EA%B3%B5%ED%95%AD%ED%84%B0%EB%AF%B8%EB%84%90%20%EC%A3%BC%EC%B0%A8%EC%9E%A5&amp;p=37.5096,127.0590" data-pkg="net.daum.android.map" target="_blank" rel="noopener" href="https://map.kakao.com/?q=%ED%95%9C%EA%B5%AD%EB%8F%84%EC%8B%AC%EA%B3%B5%ED%95%AD%ED%84%B0%EB%AF%B8%EB%84%90%20%EC%A3%BC%EC%B0%A8%EC%9E%A5">지도 보기</a></li>
+        <li><h4>삼성동퍼스트주차타워</h4><p>케이엠파크, 삼성동 148-2<br>기계식 아님, 380면, 24시간<br>기본 20분 3,800원, 이후 20분당 2,900원<br>평일 당일권 30,000원</p>
+          <a class="btn" data-link="https://get.modu.kr/maps?parkinglotType=P&amp;parkinglotSeq=317&amp;lat=37.5121249&amp;lng=127.0568084&amp;latitude=37.5121249&amp;longitude=127.0568084" data-pkg="com.parkingshare.mobile" target="_blank" rel="noopener" href="https://app.modu.kr/p/317">모두의주차장에서 보기</a></li>
+        <li><h4>금강타워3 주차장</h4><p>PARKIN, 테헤란로87길 35<br>기계식, 120면, 07:00~23:00<br>30분당 3,000원<br>평일 당일권 세단 14,000원, RV 19,000원</p><p class="no">전기차, G90·BMW X5급 이상 대형차 입차 불가</p>
+          <a class="btn" data-link="https://get.modu.kr/maps?parkinglotType=P&amp;parkinglotSeq=266521&amp;lat=37.5098920701279&amp;lng=127.057514223473&amp;latitude=37.5098920701279&amp;longitude=127.057514223473" data-pkg="com.parkingshare.mobile" target="_blank" rel="noopener" href="https://app.modu.kr/p/266521">모두의주차장에서 보기</a></li>
+      </ul>
+      <p class="src">요금과 운영 시간은 2026년 12월 23일 모두의주차장 기준이며 바뀔 수 있습니다. 당일권은 주차장에 들어가기 전에 모두의주차장에서 구매해야 적용됩니다.</p>
+      </div>
+    </section>
+    <section class="panel" id="subway" role="tabpanel" aria-labelledby="t-subway">
+      <h2>지하철로 오실 때</h2>
+      <p class="lead">두 역 모두 출구 쪽 연결 통로로 코엑스몰에 들어온 뒤, 도심공항터미널을 통과해 나오시면 됩니다.</p>
+      <div class="lines">
+        <div><span class="tag" style="background:var(--l2)">2호선</span><h3>삼성역 5번 출구</h3><p>연결 통로에서 밀레니엄광장을 지나 코엑스몰로 들어갑니다.</p></div>
+        <div><span class="tag" style="background:var(--l9)">9호선</span><h3>봉은사역 7번 출구</h3><p>연결 통로에서 아셈플라자를 지나 코엑스몰로 들어갑니다.</p></div>
+      </div>
+      <h3 class="sec">코엑스몰에서 M타워까지</h3>
+      <ol class="walk">
+        <li data-k="w1">코엑스몰 안에서 도심공항터미널로 이동합니다.</li>
+        <li data-k="w2">도심공항터미널 건물을 통과해 밖으로 나와 테헤란로87길 횡단보도를 건넙니다.</li>
+        <li data-k="w3">길 건너 하나은행에서 우회전해 GS25를 지납니다.</li>
+        <li data-k="w4" class="end">왼편 M타워에 도착 (디스트릭트 8·9·10층)</li>
+      </ol>
+    </section>
+  </div>
+</main>
+<dialog id="full" aria-label="전체 약도"><div class="big"></div><button class="btn main" type="button">닫기</button></dialog>
+<style>
+footer{border-top:1px solid #d5d2c8;padding:22px 0 36px;font-size:14px;color:var(--muted)}
+.links{display:flex;gap:8px;margin-bottom:16px}
+.links .btn{gap:8px;min-height:48px;padding:8px 18px}
+.links svg{width:22px;height:22px;flex:none}
+@media(max-width:480px){.links .btn{flex:1;padding:8px}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--text);color:#fff;padding:12px 18px;border-radius:8px;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+#toast.on{opacity:1}#toast.link{pointer-events:auto}#toast a{color:#ffd35c;margin-left:8px;white-space:nowrap}
+</style>
+<footer><div class="wrap">
+  <div class="links">
+    <a class="btn" target="_blank" rel="noopener" href="https://www.dstrict.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.700 4 5.700 4 9s-1 6.300-4 9c-3-2.700-4-5.700-4-9s1-6.300 4-9z"/></svg>회사 홈페이지</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/@dstrictholdings"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e02f2f"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>유튜브 채널</a>
+  </div>
+  <p>d'strict 디스트릭트, 서울시 강남구 테헤란로87길 29 M타워 8·9·10층</p>
+</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+  const toast=document.getElementById('toast');let timer;
+  const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('on'),2200)};
+  const legacy=t=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok};
+  // 앱 바로 열기: 휴대폰에서는 앱을 실행하고, PC나 앱이 없을 때는 웹 화면으로 연결합니다.
+  const ua=navigator.userAgent,android=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1);
+  let framed=true;try{framed=window.top!==window}catch(x){}
+  const offer=(text,url,label)=>{
+    const a=document.createElement('a');a.href=url;a.textContent=label;
+    toast.replaceChildren(text+' ',a);toast.classList.add('on','link');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('on','link'),9000);
+  };
+  document.querySelectorAll('[data-pkg]').forEach(a=>{
+    const {app,link,pkg,store}=a.dataset,web=a.href;
+    if(link&&ios&&!framed){a.href=link;return}
+    a.addEventListener('click',e=>{
+      if(framed||!(android||ios)){
+        if(pkg==='com.skt.tmap.ku'){e.preventDefault();say(android||ios?'티맵 앱에서 "디스트릭트코리아"를 검색해 주세요.':'티맵은 휴대폰에서 열립니다. 네이버지도나 카카오맵을 이용해 주세요.')}
+        return;
+      }
+      e.preventDefault();
+      if(android){
+        const [scheme,rest]=(app||link).split('://');
+        location.href=`intent://${rest}#Intent;scheme=${scheme};action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=${pkg};S.browser_fallback_url=${encodeURIComponent(web)};end`;
+        return;
+      }
+      if(!app)return;
+      location.href=app;
+      setTimeout(()=>{if(!document.hidden)offer('앱이 열리지 않나요?',store||web,store?'앱 설치하기':'웹에서 보기')},1500);
+    });
+  });
+  // 탭: 약도는 고정하고, 선택한 이동 수단의 경로와 설명을 함께 바꿉니다.
+  const map=document.getElementById('map'),cap=document.getElementById('cap'),tabs=[...document.querySelectorAll('.tabs a')],panels=[...document.querySelectorAll('.panel')];
+  const caps={taxi:'M타워 앞, 도심공항터미널 맞은편에서 하차',car:'건물 측면 골목으로 들어가 주차',subway:'코엑스몰과 도심공항터미널을 지나 도보'};
+  document.documentElement.classList.add('js');
+  const hot=k=>map.querySelectorAll('.num').forEach(n=>n.classList.toggle('hot',n.id===k));
+  const show=m=>{
+    if(!caps[m])m='taxi';
+    map.dataset.mode=m;cap.textContent=caps[m];hot('');
+    tabs.forEach(a=>{const on=a.hash==='#'+m;a.setAttribute('aria-selected',on);a.tabIndex=on?0:-1});
+    panels.forEach(p=>p.classList.toggle('on',p.id===m));
+  };
+  const small=matchMedia('(max-width:860px)');
+  const top=()=>document.querySelector('.hero').getBoundingClientRect().bottom+scrollY;
+  const pick=m=>{show(m);try{history.replaceState(null,'','#'+m)}catch(e){}if(small.matches||scrollY>top())scrollTo({top:top(),behavior:'auto'})};
+  tabs.forEach((a,i)=>{
+    a.addEventListener('click',e=>{e.preventDefault();pick(a.hash.slice(1))});
+    a.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const n=tabs[(i+d+3)%3];pick(n.hash.slice(1));n.focus()}});
+  });
+  document.querySelectorAll('.walk li').forEach(li=>{
+    li.addEventListener('click',()=>hot(li.dataset.k));
+    li.addEventListener('mouseenter',()=>hot(li.dataset.k));
+    li.addEventListener('mouseleave',()=>hot(''));
+  });
+  const fit=()=>map.setAttribute('viewBox',small.matches?'0 118 400 302':'0 0 400 560');
+  fit();small.addEventListener('change',fit);
+  const dlg=document.getElementById('full');
+  document.getElementById('zoom').addEventListener('click',()=>{const c=map.cloneNode(true);c.removeAttribute('id');c.classList.add('whole');c.setAttribute('viewBox','0 0 400 560');dlg.firstElementChild.replaceChildren(c);dlg.showModal()});
+  dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('button'))dlg.close()});
+  addEventListener('hashchange',()=>show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+  document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+    const t=b.dataset.copy;let ok=false;
+    try{await navigator.clipboard.writeText(t);ok=true}catch(e){ok=legacy(t)}
+    b.focus();say(ok?`복사했습니다: ${t}`:`직접 입력해 주세요: ${t}`);
+  }));
+}
+</script>
+</body>
+</html>
